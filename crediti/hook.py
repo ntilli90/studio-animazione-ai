@@ -4,16 +4,16 @@ Prima (PreToolUse)   nega se mancano preventivo o prenotazione, o se si superano
 Dopo  (PostToolUse)  registra preventivo, costo addebitato, tempi e fallimenti.
 Se questo programma non parte o si interrompe, "onFailure": "block" ferma comunque la generazione.
 """
+import argparse
 import json
+import shlex
 import sys
+from pathlib import Path
 
+import comandi
 import registro
 
-DA_CONFERMARE = {
-    "registra_saldo": "Cambia il saldo su cui si basa il blocco delle spese.",
-    "autorizza_extra": "Alza il tetto di spesa di un episodio.",
-    "chiarisci": "Può togliere una spesa dai conti.",
-}
+COMANDI = Path(__file__).resolve().parent / "comandi.py"
 
 
 def richiesta_di(ingresso):
@@ -67,14 +67,54 @@ def decisione(tipo, motivo):
                                    "permissionDecisionReason": motivo}}
 
 
+def domanda(nome, dati):
+    """Che cosa sta per cambiare, con le cifre, per chi deve dire sì o no."""
+    crediti = dati.get("crediti")
+    crediti = f"{crediti:g}" if isinstance(crediti, float) else crediti
+    if nome == "registra_saldo":
+        testo = f"Registra {crediti} crediti come saldo vero di Leonardo" + \
+                (", dopo il rinnovo del piano." if dati.get("rinnovo") else ".")
+    elif nome == "autorizza_extra":
+        testo = (f"Alza di {crediti} crediti il tetto di {dati.get('serie')} {dati.get('episodio')}. "
+                 f"Motivo: {dati.get('motivo')}.")
+    else:
+        testo = f"Toglie dai conti la voce {dati.get('voce')}, come non addebitata."
+    return decisione("ask", testo + " Conferma solo se l'hai deciso tu.")
+
+
+def prima_del_terminale(comando):
+    """comandi.py lanciato dal terminale: le operazioni da confermare passano solo se scritte da sole e per esteso."""
+    if "comandi.py" not in comando or not any(n in comando for n in ("registra_saldo", "autorizza_extra", "chiarisci")):
+        return None
+    da_solo = decisione("deny", "BLOCCATO: lancia questo comando da solo, su una riga, senza cd, variabili, pipe o altri "
+                                f"comandi: python {COMANDI} <operazione> --campo valore")
+    try:
+        parti = shlex.split(comando)
+    except ValueError:
+        return da_solo
+    if parti and Path(parti[0]).name in ("python", "python3"):
+        parti = parti[1:]
+    if any(c in comando for c in ";&|<>$`\n") or not parti or Path(parti[0]).name != "comandi.py":
+        return da_solo
+    try:
+        dati = vars(comandi.lettore(errori_in_uscita=False).parse_args(parti[1:]))
+    except (argparse.ArgumentError, SystemExit):
+        return None      # comando sbagliato o --help: comandi.py spiega l'errore e non scrive nulla
+    nome = dati.pop("operazione")
+    if not comandi.va_confermata(nome, dati):
+        return None
+    registro.prepara_conferma(parti[1:])
+    return domanda(nome, dati)
+
+
 def prima(strumento, dati):
+    if strumento == "Bash":
+        return prima_del_terminale(dati["tool_input"].get("command", ""))
     if strumento == "agent_send_message":
         return decisione("deny", "BLOCCATO: l'agente di Leonardo spende senza dire prima quanto. Usa generate, "
                                  "dopo get_generation_cost e prenota.")
-    if strumento in DA_CONFERMARE:
-        if strumento == "chiarisci" and dati["tool_input"].get("addebitata"):
-            return None
-        return decisione("ask", DA_CONFERMARE[strumento] + " Conferma solo se l'hai deciso tu.")
+    if comandi.va_confermata(strumento, dati["tool_input"]):
+        return domanda(strumento, dati["tool_input"])
     if strumento == "generate":
         try:
             voce, conferma = registro.avvia(richiesta_di(dati["tool_input"]), dati.get("tool_use_id", ""))
@@ -91,7 +131,9 @@ def dopo(strumento, dati):
     if strumento == "get_generation_cost" and not fallito and "costPerGeneration" in risposta:
         p = registro.registra_preventivo(richiesta_di(ingresso), risposta["costPerGeneration"])
         return (f"Preventivo {p['impronta']}: {p['costo']:g} crediti. Per generare, usa prenota con questo codice, poi "
-                "generate con gli stessi model e parameters.")
+                "generate con gli stessi model e parameters. Se fra gli strumenti non c'è prenota, dal terminale: "
+                f"python {COMANDI} prenota --serie <serie> --episodio <epNN> --tipo <tipo> --clip <clip> "
+                f"--preventivo {p['impronta']}")
     if strumento == "generate":
         generazione = risposta.get("generationId") or risposta.get("id") or ""
         errore = ""

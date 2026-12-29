@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -180,6 +181,52 @@ def test_cosa_deve_confermare_la_persona():
     registro.registra_saldo(1000)
     registro.prenota("prova", "ep1", "clip", preventivo(costo=350), "S1")
     assert genera()["permissionDecision"] == "ask"
+
+
+def terminale(comando, chiedi=True):
+    """Come Claude Code: prima l'hook, poi il comando."""
+    dati = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": comando}}
+    hook_ = subprocess.run([sys.executable, str(RADICE / "crediti" / "hook.py")], input=json.dumps(dati),
+                           capture_output=True, text=True, encoding="utf-8") if chiedi else None
+    assert not chiedi or hook_.returncode == 0, hook_.stderr
+    esito = subprocess.run([sys.executable, *shlex.split(comando)[1:]], capture_output=True, text=True, encoding="utf-8")
+    return (json.loads(hook_.stdout)["hookSpecificOutput"] if chiedi and hook_.stdout else None), esito
+
+
+def test_dal_terminale_dove_il_server_non_parte():
+    c = f"python {(RADICE / 'crediti' / 'comandi.py').as_posix()}"
+    registro.registra_saldo(1000)
+    chiesto, esito = terminale(f"{c} prenota --serie prova --episodio ep1 --tipo clip --clip S1 --preventivo {preventivo()}")
+    assert chiesto is None and json.loads(esito.stdout)["costo"] == 100
+    assert genera() is None
+    _, esito = terminale(f"{c} prenota --serie prova --episodio ep1 --tipo clip --preventivo boh")
+    assert esito.returncode == 1 and "get_generation_cost" in esito.stderr
+
+
+def test_dal_terminale_le_conferme_restano():
+    c = f"python {(RADICE / 'crediti' / 'comandi.py').as_posix()}"
+    extra = f'{c} autorizza_extra --serie prova --episodio ep1 --crediti 28 --motivo "l\'ultima clip"'
+    _, esito = terminale(extra, chiedi=False)                       # senza hook non parte
+    assert esito.returncode == 1 and not registro.stato().extra
+    chiesto, esito = terminale(extra)
+    assert chiesto["permissionDecision"] == "ask" and "28" in chiesto["permissionDecisionReason"]
+    assert esito.returncode == 0 and len(registro.stato().extra) == 1
+    assert terminale(extra, chiedi=False)[1].returncode == 1        # una conferma vale una volta sola
+    assert terminale(f"{c} registra_saldo --crediti 0")[0]["permissionDecision"] == "ask"
+    assert terminale(f"{c} chiarisci --voce V1 --addebitata no")[0]["permissionDecision"] == "ask"
+    assert terminale(f"{c} chiarisci --voce V1 --addebitata si")[0] is None
+
+
+@pytest.mark.parametrize("comando", ["cd x && {}", "{} ; ls", "{} > /dev/null", "X=1 {}", "env {}", "{} --nota $X", "{}\nls"])
+def test_conferma_nascosta_in_un_altro_comando(comando):
+    comando = comando.format("python crediti/comandi.py registra_saldo --crediti 9000")
+    dati = {"tool_input": {"command": comando}}
+    assert hook.prima("Bash", dati)["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+def test_gli_altri_comandi_non_sono_toccati():
+    for comando in ("ls -la", "git commit -m 'autorizza_extra'", "python crediti/comandi.py situazione && ls"):
+        assert hook.prima("Bash", {"tool_input": {"command": comando}}) is None
 
 
 def test_un_registro_rovinato_ferma_tutto(studio):

@@ -15,6 +15,7 @@ Ogni persona usa i propri account. Il server `crediti` tiene i conti e un hook b
 - Clip parlate: usa un modello che accetta l'audio della battuta, così le labbra seguono la voce. Se una battuta è troppo corta per il modello, aggiungi silenzio in fondo.
 - Salva le clip in `episodi/epNN/clip/<clip>.mp4`, per esempio `S2_2.mp4`.
 - Ogni generazione segue tre passi: `get_generation_cost`, `prenota` con il codice «Preventivo ...» che compare accanto al costo, `generate` con gli stessi modello e parametri. Se il codice non compare, il blocco non è attivo: non generare e avvisa.
+- Se gli strumenti del server `crediti` non ci sono, come nei thread cloud, usa gli stessi nomi dal terminale: `python crediti/comandi.py prenota --serie ... --episodio ... --tipo clip --clip S2_2 --preventivo ...`. `--help` elenca le operazioni.
 - Dopo l'invio usa `get_generation` finché è pronta: così si registrano attesa e fallimenti.
 
 Un altro generatore va bene se produce file mp4: cambia solo questa parte.

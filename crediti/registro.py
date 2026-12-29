@@ -9,7 +9,6 @@ import hashlib
 import json
 import os
 import re
-import tempfile
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -111,7 +110,7 @@ def _mio_file():
 def blocco(attesa=20):
     """Un solo processo alla volta decide e scrive: due generazioni in parallelo non superano insieme il tetto."""
     nome = hashlib.sha256(str(cartella_registro()).encode()).hexdigest()[:12]
-    file = Path(tempfile.gettempdir()) / f"studio-crediti-{nome}.lock"
+    file = Path.home() / f".studio-crediti-{nome}.lock"   # non in TMPDIR: hook e terminale possono averne due diversi
     fine = time.monotonic() + attesa
     while True:
         try:
@@ -130,6 +129,26 @@ def blocco(attesa=20):
     finally:
         with contextlib.suppress(OSError):
             file.unlink()
+
+
+def _file_conferma(argomenti):
+    segno = hashlib.sha256(json.dumps([str(cartella_registro()), *argomenti]).encode()).hexdigest()[:16]
+    return Path.home() / f".studio-crediti-ok-{segno}"
+
+
+def prepara_conferma(argomenti):
+    """L'hook la lascia quando chiede la conferma: vale una volta, solo per lo stesso identico comando."""
+    _file_conferma(argomenti).touch()
+
+
+def usa_conferma(argomenti):
+    file = _file_conferma(argomenti)
+    try:
+        recente = time.time() - file.stat().st_mtime < VALIDITA.total_seconds()
+        file.unlink()
+    except FileNotFoundError:
+        return False
+    return recente
 
 
 def scrivi(evento, **dati):
