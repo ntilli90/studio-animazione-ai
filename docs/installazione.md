@@ -58,6 +58,8 @@ claude mcp list
 
 L'ultimo comando deve mostrare `leonardo-ai` connesso. Le generazioni consumano i tuoi crediti. [Guida ufficiale](https://docs.leonardo.ai/docs/connect-to-leonardoai-mcp).
 
+Tieni la parola `leonardo` nel nome del collegamento: serve al [blocco delle spese](crediti.md), che va attivato prima di generare.
+
 Puoi usare un altro generatore, purché produca file mp4: adatta la skill `strumenti-esterni`.
 
 ## 6. Voci: ElevenLabs

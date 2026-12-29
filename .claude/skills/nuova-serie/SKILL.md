@@ -35,4 +35,4 @@ Personaggi, nomi e aspetto devono essere originali. Se somigliano a una serie es
 
 ## 4. Prima di spendere
 
-Mostra il conto dei crediti dell'episodio. Passa a voci, immagini e clip solo dopo un OK esplicito, seguendo la skill `strumenti-esterni` e l'ordine dell'agente produttore.
+Chiedi il saldo mostrato dal generatore e registralo con `registra_saldo`. Mostra il conto dei crediti dell'episodio con `stima`. Passa a voci, immagini e clip solo dopo un OK esplicito, seguendo la skill `strumenti-esterni` e l'ordine dell'agente produttore.

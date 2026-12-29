@@ -1,0 +1,14 @@
+{
+  "name": "studio-animazione-ai",
+  "description": "Strumenti dello studio di animazione con agenti",
+  "owner": {
+    "name": "Francesco Passacantilli"
+  },
+  "plugins": [
+    {
+      "name": "crediti",
+      "source": "./crediti",
+      "description": "Conta i crediti Leonardo e blocca le generazioni oltre il tetto."
+    }
+  ]
+}

@@ -7,6 +7,7 @@
   "rumori_vietati": [],
   "parole_vietate": [],
   "tetto_crediti": 0,
+  "soglia_conferma": 300,
   "costi": {"clip": 0, "immagine": 0, "canzone": 0},
   "tratti_fissi": {}
 }

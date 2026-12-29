@@ -18,7 +18,7 @@ Copia questa cartella con un nome nuovo e compila ogni sezione. Gli agenti in `.
 - Generatore di clip: modello, impostazioni, costo.
 - Voci e musica: servizio e modelli.
 - Pubblicazione: come si carica.
-- Budget mensile, tetto per episodio, soglia di conferma, file del saldo.
+- Budget mensile, tetto per episodio, soglia di conferma (gli ultimi due anche in regole.json).
 
 ## Calendario
 - Giorno e ora di uscita, video verticali, social.

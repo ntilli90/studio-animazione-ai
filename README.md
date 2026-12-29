@@ -50,6 +50,12 @@ Claude ti fa qualche domanda, prepara la scheda della serie e scrive l'episodio 
 
 I primi due sono gratuiti. Il terzo nasce da un errore vero: in un episodio un personaggio sbagliava a contare i turni. La voce ripeteva bene il copione, quindi il controllo delle parole era passato.
 
+## Il blocco delle spese
+
+Gli agenti chiedono saldo e stime a un server MCP. Un hook di Claude Code ferma ogni generazione Leonardo senza preventivo, oltre il tetto dell'episodio o oltre il saldo. Dallo stesso registro nasce un cruscotto con costo, tempo, errori e rifacimenti.
+
+Va attivato, e nei thread cloud di un progetto Claude serve un passo in più: [come funziona e che cosa non copre](docs/crediti.md).
+
 ## Quanto funziona
 
 Sull'esempio, 11 copioni con un errore costruito e 2 corretti: parole e regole trovano tutti gli 8 errori che spettano a loro, senza falsi allarmi. Gli altri 3 sono errori di senso e **su questa serie non sono ancora stati misurati**.
@@ -66,6 +72,7 @@ Sulla serie privata, dove il sistema è nato, il livello senso ha trovato 7 erro
 | `.claude/skills/` | `nuova-serie` per partire, quattro skill di reparto (sceneggiatura, immagini e regia, suono e montaggio, marketing) e `strumenti-esterni` per i servizi |
 | `progetti/` | Il modello vuoto e la serie d'esempio |
 | `controlli/`, `valutazioni/` | I quattro controlli e il modo di misurarli |
+| `crediti/` | Server MCP dei crediti, hook che blocca le spese, cruscotto |
 | `strumenti/` | Voci, montaggio, video verticali, verifica dell'installazione |
 
 [Architettura e decisioni](docs/architettura.md) · [Formato dei file](docs/formato-episodio.md)

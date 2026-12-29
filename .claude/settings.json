@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__crediti__registra_saldo",
+      "mcp__crediti__autorizza_extra"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(mcp__.*[Ll]eonardo.*__(generate|agent_send_message)|mcp__.*crediti__(registra_saldo|autorizza_extra|chiarisci))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/crediti/hook.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__.*[Ll]eonardo.*__(generate|get_generation_cost|get_generation)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/crediti/hook.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__.*[Ll]eonardo.*__generate$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/crediti/hook.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -24,7 +24,8 @@ Se un valore manca, la regola che lo usa non si applica.
 | `rumori_vietati` | Il narratore non dice i rumori: si usano suoni veri |
 | `parole_vietate` | Parole che non devono comparire in nessuna battuta |
 | `sempre_in_scena` | Personaggi presenti in ogni clip |
-| `costi`, `tetto_crediti` | Il conto dell'episodio non può superare il tetto |
+| `costi`, `tetto_crediti` | Il conto dell'episodio non può superare il tetto. Lo stesso tetto blocca le [generazioni](crediti.md) |
+| `soglia_conferma` | Una generazione che costa di più chiede conferma a una persona |
 | `pubblico`, `tratti_fissi` | Li legge Claude nei controlli di senso e immagini |
 
 Sono sempre attive tre regole: ogni battuta ha l'emozione tra parentesi quadre, nessuna clip è un'immagine ferma, un oggetto cambia stato solo se un evento lo spiega.
