@@ -63,6 +63,12 @@ def test_ogni_episodio_trova_le_regole_della_sua_serie(tmp_path):
         trova_regole(tmp_path / "episodio.json")
 
 
+def test_il_senso_verifica_prima_di_segnalare():
+    finto = FintoClaude()
+    senso.controlla(CASI[0][1], REGOLE, client=finto)
+    assert list(finto.richiesta["output_format"].model_fields) == ["verifiche", "problemi"]
+
+
 def test_senso_usa_la_risposta_e_il_pubblico():
     caso, ep = next(c for c in CASI if c[0]["id"] == "nome-sbagliato")
     finto = FintoClaude([claude.Problema(clip="S3_2", clip_collegata="S3_1", tipo="persona", spiegazione="x")])

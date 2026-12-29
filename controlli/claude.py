@@ -19,11 +19,24 @@ class Esito(BaseModel):
     problemi: list[Problema]
 
 
+class Verifica(BaseModel):
+    clip: str
+    affermazione: str
+    risulta: str
+    esito: Literal["vera", "falsa", "non verificabile"]
+
+
+class EsitoConVerifiche(BaseModel):
+    """Le verifiche vengono prima dei problemi: Claude controlla ogni frase e solo dopo decide che cosa segnalare."""
+    verifiche: list[Verifica]
+    problemi: list[Problema]
+
+
 class RispostaNonUtilizzabile(RuntimeError):
     """La chiamata non ha prodotto un esito: è un errore dell'impianto, non un «nessun problema»."""
 
 
-def chiedi(istruzioni, contenuto, client=None):
+def chiedi(istruzioni, contenuto, client=None, formato=Esito):
     client = client or anthropic.Anthropic()
     try:
         risposta = client.messages.parse(
@@ -33,7 +46,7 @@ def chiedi(istruzioni, contenuto, client=None):
             output_config={"effort": "medium"},
             system=istruzioni,
             messages=[{"role": "user", "content": contenuto}],
-            output_format=Esito,
+            output_format=formato,
         )
     except TypeError as e:
         if "authentication" not in str(e):
