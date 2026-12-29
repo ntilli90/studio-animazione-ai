@@ -1,10 +1,11 @@
 # Crediti: blocco delle spese e monitoraggio
 
-La cartella `crediti/` contiene tre pezzi che leggono e scrivono lo stesso registro:
+La cartella `crediti/` contiene quattro pezzi che leggono e scrivono lo stesso registro:
 
 | Pezzo | Che cosa fa |
 |---|---|
 | `server.py`, server MCP | Dà agli agenti saldo, stime e prenotazioni |
+| `comandi.py`, riga di comando | Le stesse operazioni, dove il server MCP non parte |
 | `hook.py`, hook di Claude Code | Ferma una generazione Leonardo non coperta e registra quelle riuscite o fallite |
 | `cruscotto.py` | Crea la pagina con costo, tempo, errori e rifacimenti |
 
@@ -36,6 +37,15 @@ Servono `python` nel PATH con le librerie di `requirements.txt`, Claude Code 2.1
 **Sul tuo computer.** Attiva l'ambiente Python, avvia `claude` dalla cartella del progetto, accetta la richiesta di fiducia e approva il server `crediti`. Senza la fiducia Claude Code ignora l'hook.
 
 **Nei thread cloud di un progetto Claude.** Lì hook e server MCP dei repository [non vengono caricati](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories). Comprimi il contenuto della cartella `crediti/` in uno zip e caricalo in [Plugin](https://claude.ai/customize/plugins), con **Add**, poi **Upload plugin**. Vale per i thread aperti dopo.
+
+In quei thread gli hook del plugin partono, ma [gli strumenti MCP arrivano solo dai connettori](https://code.claude.com/docs/en/claude-projects#get-skills-plugins-connectors-and-tools-into-threads), quindi il server `crediti` non c'è. Gli agenti usano le stesse operazioni dal terminale:
+
+```bash
+python crediti/comandi.py stima --serie <serie> --episodio ep01 --clip 11
+python crediti/comandi.py prenota --serie <serie> --episodio ep01 --tipo clip --clip S2_2 --preventivo <codice>
+```
+
+`registra_saldo`, `autorizza_extra` e `chiarisci --addebitata no` chiedono conferma anche da lì. Vanno lanciate da sole, con i valori scritti per esteso: senza l'hook il comando si rifiuta.
 
 **Verifica, senza spendere.** Chiedi a Claude di chiamare `get_generation_cost`. Se accanto al costo compare un codice «Preventivo ...», l'hook è attivo. Se non compare, il blocco non c'è: non generare.
 
