@@ -60,7 +60,16 @@ Va attivato, e nei thread cloud di un progetto Claude serve un passo in più: [c
 
 Sull'esempio, 11 copioni con un errore costruito e 2 corretti: parole e regole trovano tutti gli 8 errori che spettano a loro, senza falsi allarmi. Gli altri 3 sono errori di senso e **su questa serie non sono ancora stati misurati**.
 
-Sulla serie privata, dove il sistema è nato, il livello senso ha trovato 7 errori su 10 con 1 falso allarme su 2 copioni corretti. Il livello immagini ne ha trovati 4 su 4, senza falsi allarmi su 4 casi corretti. È una sola prova, su pochi casi e con istruzioni quasi uguali a queste: aiuta, ma l'ultima parola resta a una persona.
+Sulla serie privata, dove il sistema è nato, il controllo di senso legge i copioni in due passaggi: prima verifica ogni frase che afferma un fatto, poi segnala solo quelle false.
+
+| Copioni della serie privata | Errori trovati | Falsi allarmi sui copioni corretti |
+|---|---|---|
+| Già noti, usati per migliorare il controllo | 15 su 16 (versione precedente: 9 su 16) | 0 su 3 (prima 1 su 2) |
+| Tenuti da parte: 35 copioni, letti da 1 a 3 volte | 62 su 62 (versione precedente: 34 su 34) | 3 su 29 (prima 0 su 15) |
+
+**Il miglioramento si vede solo sugli errori già noti.** Quelli tenuti da parte, costruiti apposta, erano troppo facili: li trovava tutti anche la versione precedente, con qualche falso allarme in meno. Il livello immagini ha trovato 4 errori su 4, senza falsi allarmi su 4 casi corretti, in una sola prova.
+
+Le letture le hanno fatte agenti Claude Code che non conoscevano le risposte, con istruzioni quasi uguali a queste. La chiamata diretta all'API non è ancora stata provata. Aiuta, ma l'ultima parola resta a una persona.
 
 [Come misurare i controlli sulla tua serie](docs/valutazioni.md)
 

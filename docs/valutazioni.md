@@ -31,3 +31,28 @@ Metti i fotogrammi in `valutazioni/immagini/` e i casi in `valutazioni/casi_imma
 ## Con Claude
 
 `python valutazioni/esegui.py --claude --ripetizioni 3` misura anche senso e immagini. Serve l'accesso all'API, a pagamento. Ripeti più volte: la risposta può cambiare.
+
+## Migliorare un controllo senza ingannarsi
+
+Se provi una modifica sugli stessi casi che hai usato per scriverla, il risultato sembra migliore di quello che è. Per il controllo di senso conviene procedere così:
+
+1. **Casi noti.** Migliora le istruzioni in `controlli/senso.py` guardando gli errori che ti sono sfuggiti.
+2. **Casi tenuti da parte.** Falli scrivere a un'altra persona o a un agente separato, con anche copioni giusti che sembrano sbagliati.
+3. **Blocca.** Salva con un commit istruzioni e casi prima di vedere qualsiasi risposta.
+4. **Misura più volte** la versione vecchia e quella nuova sugli stessi copioni, e controlla che il motivo della segnalazione sia quello giusto.
+5. **Scrivi anche ciò che non migliora.** Se la versione vecchia trova già tutto, i casi sono troppo facili e non dimostrano nulla.
+
+Senza accesso all'API puoi far leggere i copioni ad agenti Claude Code che vedono solo istruzioni e testo, salvare le risposte in un file e valutarle con `--risposte FILE`:
+
+```json
+{
+  "raccolta": "Come e quando sono state raccolte",
+  "risposte": {
+    "nome-sbagliato": [
+      {"clip": "S3_2", "clip_collegata": "S3_1", "tipo": "persona", "spiegazione": "L'annaffiatoio lo tiene Bullone."}
+    ]
+  }
+}
+```
+
+Un file contiene una passata: per ripetere la prova usa un file per ogni passata.
