@@ -24,13 +24,17 @@ flowchart TD
 |---|---|---|
 | Metodo | `.claude/agents/` (ruoli), `.claude/skills/` (come si lavora in ogni reparto) | No |
 | Contenuto | `progetti/<serie>/` | Sì |
-| Controllo e montaggio | `controlli/`, `strumenti/` | No |
+| Controllo e montaggio | `controlli/`, `crediti/`, `strumenti/` | No |
 
 ## Decisioni
 
 **Metodo separato dal contenuto.** Gli agenti non nominano mai una serie. Per cambiarla si cambia la scheda.
 
 **Regole nel codice, non solo nelle istruzioni.** Una frase in un prompt può essere dimenticata, un comando che esce con errore no. Prezzo: l'episodio va scritto in un formato che il codice sa leggere.
+
+**Il tetto di spesa è un blocco, non un consiglio.** Un [hook](crediti.md) ferma la generazione prima che parta e, se si rompe, la ferma comunque. Prezzo: tre passi invece di uno per ogni generazione.
+
+**I tentativi falliti contano come spesi.** Finché il saldo vero non dice il contrario. Prezzo: a volte i conti sono più severi della realtà.
 
 **Prima i controlli gratuiti.** Rileggere un copione costa molto meno che rifare una clip.
 
@@ -46,6 +50,6 @@ flowchart TD
 
 ## Limiti
 
-- Il tetto di spesa vale sul conto scritto nell'episodio. Non legge il saldo dei servizi e non blocca una generazione lanciata a mano.
+- Il blocco delle spese vale per le generazioni Leonardo chieste a Claude Code. Non legge il saldo dal servizio e non vede quelle fatte a mano sul sito.
 - La continuità si controlla sugli stati dichiarati. Se la scheda è sbagliata, solo la rilettura o una persona può accorgersene.
 - Le regole trovano errori già conosciuti.

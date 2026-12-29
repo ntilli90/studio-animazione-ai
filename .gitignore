@@ -1,5 +1,8 @@
 progetti/*/id.json
 .env
+registro/
+cruscotto.html
+.claude/settings.local.json
 __pycache__/
 .pytest_cache/
 .venv/

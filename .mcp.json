@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "crediti": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/crediti/server.py"
+      ]
+    }
+  }
+}

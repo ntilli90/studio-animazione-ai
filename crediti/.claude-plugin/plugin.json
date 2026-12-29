@@ -1,0 +1,7 @@
+{
+  "name": "crediti",
+  "version": "1.0.0",
+  "description": "Conta i crediti Leonardo e blocca le generazioni oltre il tetto dell'episodio o il saldo.",
+  "author": {"name": "Francesco Passacantilli"},
+  "license": "MIT"
+}

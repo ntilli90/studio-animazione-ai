@@ -14,7 +14,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     filtri = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout \
         if shutil.which("ffmpeg") else ""
-    librerie = all(importlib.util.find_spec(m) for m in ("anthropic", "pydantic", "pytest"))
+    librerie = all(importlib.util.find_spec(m) for m in ("anthropic", "mcp", "pydantic", "pytest"))
     voci = [
         ("Python 3.12 o più recente", sys.version_info >= (3, 12), "https://www.python.org/downloads/", True),
         ("Librerie Python", librerie, "python -m pip install -r requirements.txt", True),

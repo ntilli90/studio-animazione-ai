@@ -5,7 +5,7 @@ description: Use when generating images or clips with Leonardo.Ai, recording or 
 
 # Usare i servizi esterni
 
-Ogni persona usa i propri account. Prima di ogni generazione controlla costo e saldo, e rispetta il tetto e la soglia di conferma di `PROGETTO.md`. Se un servizio non è collegato, indica `docs/installazione.md` e continua con quello che si può fare senza.
+Ogni persona usa i propri account. Il server `crediti` tiene i conti e un hook blocca le generazioni Leonardo oltre il tetto o il saldo ([come funziona](../../../docs/crediti.md)). Se un servizio non è collegato, indica `docs/installazione.md` e continua con quello che si può fare senza.
 
 ## Immagini e clip (Leonardo.Ai via MCP)
 
@@ -14,7 +14,8 @@ Ogni persona usa i propri account. Prima di ogni generazione controlla costo e s
 - Ogni prompt riporta la riga della scheda: chi è in scena, dove, stato di ogni oggetto, luce. Scrivi come gli oggetti stanno appesi o appoggiati.
 - Clip parlate: usa un modello che accetta l'audio della battuta, così le labbra seguono la voce. Se una battuta è troppo corta per il modello, aggiungi silenzio in fondo.
 - Salva le clip in `episodi/epNN/clip/<clip>.mp4`, per esempio `S2_2.mp4`.
-- Dopo ogni generazione aggiorna il file dei crediti del progetto.
+- Ogni generazione segue tre passi: `get_generation_cost`, `prenota` con il codice «Preventivo ...» che compare accanto al costo, `generate` con gli stessi modello e parametri. Se il codice non compare, il blocco non è attivo: non generare e avvisa.
+- Dopo l'invio usa `get_generation` finché è pronta: così si registrano attesa e fallimenti.
 
 Un altro generatore va bene se produce file mp4: cambia solo questa parte.
 
