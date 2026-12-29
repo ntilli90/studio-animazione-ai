@@ -1,0 +1,38 @@
+name: controlli
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ripetizioni:
+        description: Ripetizioni per ogni caso con Claude (a pagamento)
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  gratis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python valutazioni/esegui.py --uscita /tmp/risultati
+  claude:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      RIPETIZIONI: ${{ inputs.ripetizioni }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: python valutazioni/esegui.py --claude --ripetizioni "$RIPETIZIONI" --uscita risultati
+      - if: always()
+        run: cat risultati/ultimo.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: risultati, path: risultati}

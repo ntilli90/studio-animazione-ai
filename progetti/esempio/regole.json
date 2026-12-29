@@ -1,0 +1,16 @@
+{
+  "pubblico": "bambini di 4-7 anni",
+  "narratore": "Narratore",
+  "sempre_in_scena": ["Bullone", "Foglia", "Lumi"],
+  "saluto_finale": "A domani, giardinieri!",
+  "durata_massima_battuta": 6,
+  "rumori_vietati": ["crash", "bum", "splash", "plin"],
+  "parole_vietate": ["stupido", "stupida"],
+  "tetto_crediti": 1500,
+  "costi": {"clip": 100, "immagine": 20, "canzone": 100},
+  "tratti_fissi": {
+    "Bullone": "robottino di rame con cappello blu",
+    "Foglia": "piantina che cammina, vaso rosso",
+    "Lumi": "chiocciola con guscio arancione"
+  }
+}

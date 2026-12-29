@@ -1,0 +1,334 @@
+{
+ "data": "2026-12-29",
+ "modello": null,
+ "raccolta": null,
+ "ripetizioni": 0,
+ "costo_dollari": 0,
+ "riassunto": {
+  "parole": {
+   "errori_da_trovare": 1,
+   "trovati": 1,
+   "episodi_puliti": 2,
+   "falsi_allarmi": 0
+  },
+  "regole": {
+   "errori_da_trovare": 8,
+   "trovati": 8,
+   "episodi_puliti": 2,
+   "falsi_allarmi": 0
+  },
+  "copertura": {
+   "casi_con_errore": 11,
+   "solo_parole": 1,
+   "parole_e_regole": 8
+  }
+ },
+ "righe": [
+  {
+   "caso": "saluto-diverso",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "saluto-diverso",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "saluto",
+     "clip": "S7",
+     "messaggio": "Il saluto finale deve essere «A domani, giardinieri!»",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "battuta-troppo-lunga",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "battuta-troppo-lunga",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "durata",
+     "clip": "S4_1",
+     "messaggio": "La voce dura 7.2 s, il massimo per una clip parlata è 6 s",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "oltre-il-tetto",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "oltre-il-tetto",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "crediti",
+     "clip": "episodio",
+     "messaggio": "Servono 1580 crediti, il tetto è 1500",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "voce-senza-labiale",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "voce-senza-labiale",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "labiale",
+     "clip": "S3_3",
+     "messaggio": "Bullone parla fuori campo, senza labiale",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "germoglio-che-sparisce",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "germoglio-che-sparisce",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 2,
+   "trovati": 2,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "continuita",
+     "clip": "S6_2",
+     "messaggio": "vaso giallo: da «un germoglio verde» a «terra, nessun germoglio» senza un evento che lo spieghi",
+     "clip_collegata": ""
+    },
+    {
+     "livello": "regole",
+     "codice": "continuita",
+     "clip": "S6_3",
+     "messaggio": "vaso giallo: da «terra, nessun germoglio» a «un germoglio verde» senza un evento che lo spieghi",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "voce-salta-una-parola",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "parole",
+     "codice": "trascrizione",
+     "clip": "S4_1",
+     "messaggio": "La voce non segue il copione: «tre» → «»",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "voce-salta-una-parola",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "lumi-non-si-vede",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "lumi-non-si-vede",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "personaggi",
+     "clip": "S4_3",
+     "messaggio": "Non sono in scena: Lumi",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "narratore-dice-il-rumore",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "narratore-dice-il-rumore",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 1,
+   "trovati": 1,
+   "extra": [],
+   "segnalazioni": [
+    {
+     "livello": "regole",
+     "codice": "rumori",
+     "clip": "S6_3",
+     "messaggio": "Il narratore dice un rumore (plin): usa il suono vero",
+     "clip_collegata": ""
+    }
+   ]
+  },
+  {
+   "caso": "notti-che-non-tornano",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "notti-che-non-tornano",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "nome-sbagliato",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "nome-sbagliato",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "chi-ha-piantato-il-seme",
+   "origine": "costruito",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "chi-ha-piantato-il-seme",
+   "origine": "costruito",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "episodio-giusto",
+   "origine": "controllo",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "episodio-giusto",
+   "origine": "controllo",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "notti-contate-una-per-una",
+   "origine": "controllo",
+   "livello": "parole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  },
+  {
+   "caso": "notti-contate-una-per-una",
+   "origine": "controllo",
+   "livello": "regole",
+   "attesi": 0,
+   "trovati": 0,
+   "extra": [],
+   "segnalazioni": []
+  }
+ ],
+ "errori": []
+}

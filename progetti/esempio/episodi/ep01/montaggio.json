@@ -1,0 +1,21 @@
+{
+  "titolo": "Il seme dormiglione",
+  "durata_clip": 6,
+  "parlato": {"S2_2": [0.4, 3.8], "S2_3": [0.4, 3.0], "S3_1": [0.4, 3.3], "S3_2": [0.4, 2.9], "S3_3": [0.4, 2.4], "S4_1": [0.4, 4.2], "S4_2": [0.4, 4.3], "S4_3": [0.4, 3.6], "S6_1": [0.4, 4.1], "S6_2": [0.4, 4.0], "S7": [0.4, 2.5]},
+  "sequenza": [
+    {"tipo": "narratore", "clip": "S2_2", "rallenta": 1.2, "voce": "audio/S2_1_Narratore.mp3", "attacco": 0.4, "titolo": "Il seme dormiglione"},
+    {"tipo": "parlata", "clip": "S2_2"},
+    {"tipo": "parlata", "clip": "S2_3"},
+    {"tipo": "parlata", "clip": "S3_1"},
+    {"tipo": "parlata", "clip": "S3_2"},
+    {"tipo": "parlata", "clip": "S3_3"},
+    {"tipo": "parlata", "clip": "S4_1"},
+    {"tipo": "parlata", "clip": "S4_2"},
+    {"tipo": "parlata", "clip": "S4_3"},
+    {"tipo": "canzone", "file": "audio/canzone.mp3", "clip": ["S4_1", "S4_2", "S4_3"], "parti": [[0, 12], [14, 24]]},
+    {"tipo": "parlata", "clip": "S6_1"},
+    {"tipo": "parlata", "clip": "S6_2"},
+    {"tipo": "narratore", "clip": "S6_2", "rallenta": 1.1, "voce": "audio/S6_3_Narratore.mp3", "attacco": 0.4},
+    {"tipo": "parlata", "clip": "S7"}
+  ]
+}

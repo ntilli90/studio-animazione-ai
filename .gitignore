@@ -1,0 +1,8 @@
+progetti/*/id.json
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+*.mp4
+*.mp3
+*.wav

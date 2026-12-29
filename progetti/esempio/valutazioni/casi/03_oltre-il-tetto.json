@@ -1,0 +1,26 @@
+{
+  "id": "oltre-il-tetto",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "episodio": {
+        "crediti": {
+          "immagini": 4,
+          "canzoni": 1,
+          "rifacimenti": 300
+        }
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "episodio"
+      ],
+      "codice": "crediti"
+    }
+  ],
+  "nota": "Tre clip rifatte portano il totale a 1580."
+}

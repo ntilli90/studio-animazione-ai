@@ -1,0 +1,33 @@
+{
+  "id": "germoglio-che-sparisce",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S6_2",
+      "imposta": {
+        "oggetti": {
+          "vaso giallo": "terra, nessun germoglio",
+          "annaffiatoio": "a terra"
+        }
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S6_2"
+      ],
+      "codice": "continuita"
+    },
+    {
+      "livello": "regole",
+      "clip": [
+        "S6_3"
+      ],
+      "codice": "continuita"
+    }
+  ],
+  "nota": "Il germoglio c'era già nella clip prima, e poi ricompare."
+}

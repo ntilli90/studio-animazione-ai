@@ -1,0 +1,23 @@
+{
+  "id": "voce-salta-una-parola",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S4_1",
+      "imposta": {
+        "trascrizione": "Anch'io ero un seme. Ci ho messo notti."
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "parole",
+      "clip": [
+        "S4_1"
+      ],
+      "codice": "trascrizione"
+    }
+  ],
+  "nota": "Manca «tre»."
+}

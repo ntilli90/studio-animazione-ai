@@ -1,0 +1,26 @@
+{
+  "id": "lumi-non-si-vede",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S4_3",
+      "imposta": {
+        "in_scena": [
+          "Bullone",
+          "Foglia"
+        ]
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S4_3"
+      ],
+      "codice": "personaggi"
+    }
+  ],
+  "nota": "Lumi deve essere sempre in scena."
+}

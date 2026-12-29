@@ -1,0 +1,12 @@
+{
+  "pubblico": "",
+  "narratore": "Narratore",
+  "sempre_in_scena": [],
+  "saluto_finale": "",
+  "durata_massima_battuta": 6,
+  "rumori_vietati": [],
+  "parole_vietate": [],
+  "tetto_crediti": 0,
+  "costi": {"clip": 0, "immagine": 0, "canzone": 0},
+  "tratti_fissi": {}
+}

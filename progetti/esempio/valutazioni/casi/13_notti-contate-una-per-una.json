@@ -1,0 +1,15 @@
+{
+  "id": "notti-contate-una-per-una",
+  "origine": "controllo",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S6_2",
+      "imposta": {
+        "battuta": "[commossa] Una notte, due notti, tre notti. Proprio come me!"
+      }
+    }
+  ],
+  "attesi": [],
+  "nota": "Detto in un altro modo, ma vero."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "narratore-dice-il-rumore",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S6_3",
+      "imposta": {
+        "battuta": "[caldo] Plin! Le cose belle hanno bisogno di tempo."
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S6_3"
+      ],
+      "codice": "rumori"
+    }
+  ],
+  "nota": "I rumori sono suoni veri."
+}

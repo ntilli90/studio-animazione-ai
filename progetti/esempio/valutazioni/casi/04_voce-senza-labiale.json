@@ -1,0 +1,23 @@
+{
+  "id": "voce-senza-labiale",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S3_3",
+      "imposta": {
+        "tipo": "fuori_campo"
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S3_3"
+      ],
+      "codice": "labiale"
+    }
+  ],
+  "nota": "Bullone parla di spalle."
+}

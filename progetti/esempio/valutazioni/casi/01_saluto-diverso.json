@@ -1,0 +1,23 @@
+{
+  "id": "saluto-diverso",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S7",
+      "imposta": {
+        "battuta": "[insieme] A domani, amici!"
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S7"
+      ],
+      "codice": "saluto"
+    }
+  ],
+  "nota": "Il saluto è fisso."
+}

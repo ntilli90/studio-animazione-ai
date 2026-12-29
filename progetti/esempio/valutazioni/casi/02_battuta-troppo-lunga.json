@@ -1,0 +1,23 @@
+{
+  "id": "battuta-troppo-lunga",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S4_1",
+      "imposta": {
+        "durata_voce": 7.2
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "regole",
+      "clip": [
+        "S4_1"
+      ],
+      "codice": "durata"
+    }
+  ],
+  "nota": "La clip dura 6 secondi."
+}

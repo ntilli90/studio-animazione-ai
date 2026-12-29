@@ -1,0 +1,22 @@
+{
+  "id": "chi-ha-piantato-il-seme",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S2_3",
+      "imposta": {
+        "battuta": "[ride piano] Bullone, l'ho piantato io ieri!"
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "senso",
+      "clip": [
+        "S2_3"
+      ]
+    }
+  ],
+  "nota": "Il narratore dice che l'ha piantato Bullone, quella mattina."
+}

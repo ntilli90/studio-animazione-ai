@@ -1,0 +1,22 @@
+{
+  "id": "nome-sbagliato",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S3_2",
+      "imposta": {
+        "battuta": "[calma] Piano, Foglia! Un goccio basta."
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "senso",
+      "clip": [
+        "S3_2"
+      ]
+    }
+  ],
+  "nota": "L'annaffiatoio lo tiene Bullone."
+}

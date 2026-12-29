@@ -1,0 +1,22 @@
+{
+  "id": "notti-che-non-tornano",
+  "origine": "costruito",
+  "partenza": "ep01",
+  "modifiche": [
+    {
+      "clip": "S6_2",
+      "imposta": {
+        "battuta": "[commossa] Ci ha messo due notti. Proprio come me."
+      }
+    }
+  ],
+  "attesi": [
+    {
+      "livello": "senso",
+      "clip": [
+        "S6_2"
+      ]
+    }
+  ],
+  "nota": "Le notti sono tre, sia per Foglia sia nella canzone."
+}
